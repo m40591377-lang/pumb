@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ПУМБ — Отримуй бонус за рекомендацію</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;900&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --red: #E4032E;
+    --red-deep: #A8021F;
+    --ink: #191512;
+    --paper: #FAF7F2;
+    --paper-dim: #F0EBE2;
+    --gold: #C8962C;
+    --line: #DDD5C7;
+    --green: #16794A;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Inter',sans-serif;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:0.01ms !important; transition-duration:0.01ms !important;}
+  }
+  a{color:inherit;}
+  .wrap{max-width:1040px; margin:0 auto; padding:0 24px;}
+
+  /* ---------- NAV ---------- */
+  nav{
+    position:sticky; top:0; z-index:50;
+    background:rgba(250,247,242,0.92);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  nav .wrap{display:flex; align-items:center; justify-content:space-between; height:64px;}
+  .logo{font-family:'Unbounded',sans-serif; font-weight:700; font-size:18px; letter-spacing:-0.02em;}
+  .logo span{color:var(--red);}
+  .nav-cta{
+    background:var(--ink); color:var(--paper); text-decoration:none;
+    font-weight:600; font-size:14px; padding:10px 18px; border-radius:100px;
+    transition:background .2s ease;
+  }
+  .nav-cta:hover{background:var(--red);}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    padding:72px 0 56px;
+    position:relative;
+  }
+  .eyebrow{
+    display:inline-flex; align-items:center; gap:8px;
+    font-family:'JetBrains Mono',monospace; font-size:12px; font-weight:700;
+    letter-spacing:0.08em; text-transform:uppercase; color:var(--red-deep);
+    background:#FBE4E7; padding:6px 12px; border-radius:100px; margin-bottom:24px;
+  }
+  .eyebrow::before{content:"●"; font-size:8px; color:var(--red); animation:pulse 1.8s infinite;}
+  @keyframes pulse{0%,100%{opacity:1;} 50%{opacity:.25;}}
+  h1{
+    font-family:'Unbounded',sans-serif; font-weight:900;
+    font-size:clamp(36px,6vw,64px); line-height:1.02; letter-spacing:-0.03em;
+    max-width:760px;
+  }
+  h1 em{
+    font-style:normal; color:var(--red);
+    text-decoration:underline; text-decoration-thickness:4px; text-underline-offset:6px;
+    text-decoration-color:var(--gold);
+  }
+  .hero p.lead{
+    font-size:18px; line-height:1.55; color:#4A433C; max-width:520px; margin-top:22px;
+  }
+  .hero-actions{display:flex; gap:14px; margin-top:36px; flex-wrap:wrap;}
+  .btn-primary{
+    background:var(--red); color:#fff; text-decoration:none; font-weight:700; font-size:15px;
+    padding:15px 26px; border-radius:100px; display:inline-flex; align-items:center; gap:8px;
+    box-shadow:0 6px 0 var(--red-deep);
+    transition:transform .12s ease;
+  }
+  .btn-primary:hover{transform:translateY(-2px);}
+  .btn-primary:active{transform:translateY(2px); box-shadow:0 2px 0 var(--red-deep);}
+  .btn-ghost{
+    background:transparent; color:var(--ink); text-decoration:none; font-weight:600; font-size:15px;
+    padding:15px 20px; border:1.5px solid var(--line); border-radius:100px;
+  }
+  .btn-ghost:hover{border-color:var(--ink);}
+
+  /* ---------- TICKER (signature element: hryvnia denomination ladder) ---------- */
+  .ledger{
+    margin-top:64px;
+    border:1.5px solid var(--line);
+    border-radius:20px;
+    background:#fff;
+    overflow:hidden;
+  }
+  .ledger-head{
+    display:flex; justify-content:space-between; align-items:center;
+    padding:16px 24px; border-bottom:1px dashed var(--line);
+    font-family:'JetBrains Mono',monospace; font-size:12px; color:#8A8078; letter-spacing:.04em;
+  }
+  .ledger-row{
+    display:grid; grid-template-columns:56px 1fr auto auto;
+    align-items:center; gap:18px;
+    padding:22px 24px;
+    border-bottom:1px solid var(--paper-dim);
+    text-decoration:none; color:var(--ink);
+    transition:background .15s ease;
+  }
+  .ledger-row:last-child{border-bottom:none;}
+  .ledger-row:hover{background:var(--paper-dim);}
+  .lr-icon{
+    width:44px; height:44px; border-radius:12px;
+    display:flex; align-items:center; justify-content:center;
+    font-size:20px; background:var(--paper-dim);
+  }
+  .lr-body b{font-size:16px; display:block;}
+  .lr-body span{font-size:13.5px; color:#6B625A; display:block; margin-top:3px;}
+  .lr-amount{
+    font-family:'JetBrains Mono',monospace; font-weight:700; font-size:20px; color:var(--green);
+    white-space:nowrap; text-align:right;
+  }
+  .lr-amount small{display:block; font-size:10px; font-weight:500; color:#9A9186; text-transform:uppercase; letter-spacing:.05em;}
+  .lr-go{
+    font-size:13px; font-weight:700; color:var(--red); white-space:nowrap;
+    border:1.5px solid var(--red); padding:8px 14px; border-radius:100px;
+  }
+  @media (max-width:640px){
+    .ledger-row{grid-template-columns:40px 1fr; row-gap:10px;}
+    .lr-amount, .lr-go{grid-column:2; justify-self:start;}
+    .lr-amount{text-align:left;}
+  }
+
+  /* ---------- HOW IT WORKS ---------- */
+  section{padding:88px 0;}
+  .section-tag{
+    font-family:'JetBrains Mono',monospace; font-size:12px; font-weight:700; letter-spacing:.08em;
+    text-transform:uppercase; color:var(--red-deep); margin-bottom:14px;
+  }
+  h2{
+    font-family:'Unbounded',sans-serif; font-weight:700; font-size:clamp(26px,4vw,38px);
+    letter-spacing:-0.02em; max-width:640px; margin-bottom:44px;
+  }
+  .steps{display:grid; grid-template-columns:repeat(3,1fr); gap:2px; background:var(--line); border:1.5px solid var(--line); border-radius:18px; overflow:hidden;}
+  .step{background:#fff; padding:32px 26px;}
+  .step-num{font-family:'JetBrains Mono',monospace; font-weight:700; font-size:13px; color:var(--gold); margin-bottom:14px;}
+  .step h3{font-family:'Unbounded',sans-serif; font-size:17px; font-weight:600; margin-bottom:10px; letter-spacing:-0.01em;}
+  .step p{font-size:14.5px; color:#5C5449; line-height:1.5;}
+  @media (max-width:760px){.steps{grid-template-columns:1fr;}}
+
+  /* ---------- WHY / FACTS instead of fake testimonials ---------- */
+  .facts{background:var(--ink); color:var(--paper); border-radius:24px; padding:56px; margin-top:0;}
+  .facts h2{color:#fff;}
+  .facts .section-tag{color:#F3A9B6;}
+  .fact-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:36px; margin-top:8px;}
+  .fact b{
+    font-family:'Unbounded',sans-serif; font-size:34px; display:block; margin-bottom:8px;
+    background:linear-gradient(90deg,#fff,#F3A9B6); -webkit-background-clip:text; background-clip:text; color:transparent;
+  }
+  .fact p{font-size:14.5px; color:#C9C2B8; line-height:1.5;}
+  @media (max-width:760px){.fact-grid{grid-template-columns:1fr; gap:28px;}}
+
+  /* ---------- FAQ ---------- */
+  .faq-item{border-bottom:1px solid var(--line); padding:22px 0;}
+  .faq-item summary{
+    cursor:pointer; list-style:none; display:flex; justify-content:space-between; align-items:center;
+    font-weight:600; font-size:16px; font-family:'Unbounded',sans-serif; letter-spacing:-0.01em;
+  }
+  .faq-item summary::-webkit-details-marker{display:none;}
+  .faq-item summary::after{content:"+"; font-size:22px; color:var(--red); transition:transform .2s ease; font-weight:400;}
+  .faq-item[open] summary::after{transform:rotate(45deg);}
+  .faq-item p{margin-top:14px; color:#5C5449; font-size:14.5px; line-height:1.6; max-width:640px;}
+
+  /* ---------- FOOTER CTA ---------- */
+  .final-cta{
+    background:var(--red); border-radius:24px; padding:64px 48px; text-align:center; color:#fff;
+    background-image: radial-gradient(circle at 20% 20%, rgba(255,255,255,0.08), transparent 40%);
+  }
+  .final-cta h2{color:#fff; margin:0 auto 18px; max-width:520px;}
+  .final-cta p{color:#FBDCE1; max-width:480px; margin:0 auto 32px; font-size:15.5px;}
+  .final-cta .btn-primary{background:#fff; color:var(--red-deep); box-shadow:0 6px 0 rgba(0,0,0,0.15);}
+
+  footer{padding:40px 0 60px; text-align:center;}
+  footer p{font-size:12.5px; color:#9A9186; max-width:560px; margin:0 auto; line-height:1.6;}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <div class="logo">ПУМБ<span>.</span>рекомендую</div>
+    <a href="#ledger" class="nav-cta">Обрати бонус</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow">Особиста програма рекомендацій</div>
+    <h1>Порадь ПУМБ<br>— <em>отримай гроші</em> собі</h1>
+    <p class="lead">Три способи заробити на рекомендації банку: за друга, за працівника з зарплатним рахунком або за бізнес-клієнта. Жодних прихованих умов — усе за офіційними посиланнями банку.</p>
+    <div class="hero-actions">
+      <a href="#ledger" class="btn-primary">Дивитись бонуси ↓</a>
+      <a href="#faq" class="btn-ghost">Як це працює</a>
+    </div>
+
+    <div class="ledger" id="ledger">
+      <div class="ledger-head">
+        <span>ПРОГРАМА</span><span>ВИПЛАТА</span>
+      </div>
+
+      <a class="ledger-row" href="https://pumb.onelink.me/Jrxy/u90ke21v" target="_blank" rel="noopener">
+        <div class="lr-icon">💳</div>
+        <div class="lr-body">
+          <b>Відкрити картку</b>
+          <span>Оформи картку за посиланням і сплати від 100 грн</span>
+        </div>
+        <div class="lr-amount">300 грн<small>з кредитним лімітом</small></div>
+        <div class="lr-go">Отримати →</div>
+      </a>
+
+      <a class="ledger-row" href="https://pumb.onelink.me/Jrxy/stw3a2bf" target="_blank" rel="noopener">
+        <div class="lr-icon">💼</div>
+        <div class="lr-body">
+          <b>Перевести зарплату</b>
+          <span>Встанови застосунок і отримуй зарплату на рахунок ПУМБ</span>
+        </div>
+        <div class="lr-amount">500 грн<small>за 3 місяці</small></div>
+        <div class="lr-go">Отримати →</div>
+      </a>
+
+      <a class="ledger-row" href="https://ref.digital.pumb.ua/4RBb/k0y7bpiu" target="_blank" rel="noopener">
+        <div class="lr-icon">🏢</div>
+        <div class="lr-body">
+          <b>Відкрити рахунок ФОП/ЮО</b>
+          <span>До 6 місяців обслуговування безплатно + вихідна операція</span>
+        </div>
+        <div class="lr-amount">до 1000 грн<small>+ 6 міс. безплатно</small></div>
+        <div class="lr-go">Отримати →</div>
+      </a>
+    </div>
+  </div>
+</header>
+
+<section id="how">
+  <div class="wrap">
+    <div class="section-tag">Механіка</div>
+    <h2>Три кроки — і бонус на рахунку</h2>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">01</div>
+        <h3>Переходиш за посиланням</h3>
+        <p>Кожна кнопка вище веде на офіційну сторінку встановлення застосунку ПУМБ Онлайн для потрібної програми.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">02</div>
+        <h3>Виконуєш умову</h3>
+        <p>Відкриваєш рахунок, картку або переводиш зарплату — залежно від обраної програми. Без додаткових документів.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">03</div>
+        <h3>Отримуєш бонус</h3>
+        <p>Гроші нараховуються на рахунок автоматично після виконання умови. Податки утримуються — 23%.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="why">
+  <div class="wrap">
+    <div class="facts">
+      <div class="section-tag">Чому ПУМБ</div>
+      <h2>Банк, який видно в кожному другому гаманці бізнесу</h2>
+      <div class="fact-grid">
+        <div class="fact">
+          <b>Топ-10</b>
+          <p>ПУМБ входить до найбільших банків України за активами та обслуговує мільйони клієнтів.</p>
+        </div>
+        <div class="fact">
+          <b>6 міс.</b>
+          <p>Безплатне обслуговування рахунку ФОП або юрособи при відкритті за рекомендацією.</p>
+        </div>
+        <div class="fact">
+          <b>0 ₴</b>
+          <p>Без прихованої комісії за саму рекомендацію — виплата йде напряму від банку.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <div class="section-tag">Питання</div>
+    <h2>Перш ніж перейти за посиланням</h2>
+
+    <details class="faq-item" open>
+      <summary>Коли нараховується бонус?</summary>
+      <p>Після виконання умови обраної програми: вихідної операції по рахунку ФОП/ЮО протягом 30 днів, першого зарахування зарплати або оплати карткою від 100 грн.</p>
+    </details>
+    <details class="faq-item">
+      <summary>Чи є комісія або прихована плата?</summary>
+      <p>Ні. Умови виплати вказані прямо на сторінці кожної програми в застосунку ПУМБ. Утримуються лише податки — 23%, як з будь-якого доходу фізичної особи.</p>
+    </details>
+    <details class="faq-item">
+      <summary>Можна скористатись кількома програмами одразу?</summary>
+      <p>Так, кожна програма — окрема пропозиція банку: за друга, за зарплатний проєкт і за бізнес-рахунок можна отримати бонус незалежно одна від одної.</p>
+    </details>
+    <details class="faq-item">
+      <summary>Що робити, якщо посилання не відкривається?</summary>
+      <p>Спробуйте відкрити його у браузері за замовчуванням, а не у вбудованому переглядачі месенджера — деякі застосунки блокують перехід у сторонні застосунки.</p>
+    </details>
+  </div>
+</section>
+
+<section id="cta">
+  <div class="wrap">
+    <div class="final-cta">
+      <h2>Обери свою програму й забери бонус сьогодні</h2>
+      <p>Три посилання, три способи отримати гроші від ПУМБ. Жодних прихованих умов.</p>
+      <a href="#ledger" class="btn-primary">До посилань ↑</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p>Це особиста сторінка рекомендацій програми ПУМБ. Умови, суми бонусів та терміни встановлюються банком і можуть змінюватись — актуальну інформацію дивіться в застосунку ПУМБ Онлайн. Матеріал не є офіційною сторінкою АТ «ПУМБ».</p>
+  </div>
+</footer>
+
+</body>
+</html>
